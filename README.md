@@ -95,19 +95,20 @@ Can a **Transposition Table + Iterative Deepening (TT + ID)** fit under 1,024 ra
 
 ---
 
-## Live Showmatch: 1,023 Bytes vs Browser LLM Agent
+## Official Showmatch: 1,023 Bytes vs DeepSeek (`4.0 – 0.0`)
 
-Before publishing, we ran an unassisted live showmatch on our local FIDE-refereed arena (`tools/showmatch_server.py`) with a **Browser LLM Agent (White)** vs **Apex1K (Black, 1,023 bytes)**.
+To see how a 1 KB C engine compares against modern frontier LLMs, we ran an official color-paired showmatch via the DeepSeek API (`thinking: disabled`, up to 3 honest retries on illegal moves, adjudicated by **Stockfish FIDE Referee**):
 
-- **Result at move 60 cap:** **Black +12 material** (`♖ + ♗ + ♘ + 2♙` vs bare King + `g3` pawn), forced mate in a few moves.
-- **Average Apex1K think time:** **220 ms/move** (`0–16 ms` in the endgame).
-- **Tactical highlight:** `52...Rd2+ 53.Ke1 Nd4! 54.Kf1 Rf2+ 55.Ke1 Nf3+ 56.Kd1 Rd2+ 57.Kc1 Rxd5+!!` (discovered check from `Be3` in **0 ms**) `58.Kc2 Rxd7` (wins White's rook cleanly).
+| Opponent (DeepSeek API) | Games | Score (Apex1K – LLM) | Highlights | Apex1K Avg Time |
+|---|---:|---:|---|---:|
+| **`deepseek-flash`** | 2 | **`2.0 – 0.0`** | **Checkmate in 11 moves** (White: `11. Qxd8#`) & **Checkmate in 28 moves** (Black: `28...Rb1#`) | `405 ms/move` |
+| **`deepseek-v4-pro`** | 2 | **`2.0 – 0.0`** | Game 2: won Queen (`7...Nxd4`) + Rook (`8...Nxc2+ 9.Kd2 Nxa1`) before 3× illegal forfeit | `431 ms/move` |
 
 <p align="center">
-  <img src="assets/showmatch_llm.png" alt="Showmatch Final Position: Apex1K Black +12" width="100%">
+  <img src="assets/showmatch_deepseek.png" alt="Official Showmatch: Apex1K (1,023 B) 4.0 - 0.0 DeepSeek" width="100%">
 </p>
 
-Full 60-move UCI game log: [`assets/showmatch_llm.txt`](assets/showmatch_llm.txt).
+Full verified move logs & FENs for all 4 games: [`assets/showmatch_deepseek.json`](assets/showmatch_deepseek.json).
 
 ---
 
