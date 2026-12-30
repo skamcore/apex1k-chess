@@ -1,5 +1,5 @@
-Apex1K-Raw v35 (1023 B) Showmatch
-Browser Agent: WHITE | Apex1K-Raw: BLACK
+Apex1K (1023 B) Showmatch
+Browser Agent: WHITE | Apex1K: BLACK
 Status: ongoing | Winner: None | Reason: 
 FEN: 8/5p2/8/5k1p/8/2K1bnP1/3r4/8 w - - 2 61
 Moves (120 plies): e2e4 b8c6 d2d4 d7d5 b1c3 d5e4 d4d5 c6e5 d1d4 e5d7 c3e4 g8f6 c1g5 c7c5 d5c6 b7c6 e1c1 h7h6 e4f6 g7f6 g5f6 e7f6 d4e4 f8e7 e4c6 a8b8 f1a6 d8b6 c6b6 a7b6 a6b5 h8g8 g2g3 g8g5 a2a4 e7c5 g1h3 g5e5 h1e1 e8e7 f2f4 e5e6 b5c4 e6e1 d1e1 e7f8 c4b5 b8b7 h3g1 b7c7 g1f3 c8b7 f3h4 b7c6 b5c6 c7c6 h4f5 h6h5 e1d1 c6c7 c2c3 c5f2 d1d2 f2g1 b2b4 b6b5 a4b5 c7c3 c1b2 c3c7 b2b3 c7b7 f5d6 b7a7 d2g2 a7a1 g2c2 a1b1 b3c4 d7b6 c4c3 b6d5 c3d2 b1b4 c2c8 f8g7 d6f5 g7h7 c8d8 b4b5 f5d6 b5b2 d2c1 b2h2 d6e4 g1e3 c1d1 d5c7 d8d7 c7e6 e4f6 h7g6 f6d5 h2d2 d1e1 e6d4 e1f1 d2f2 f1e1 d4f3 e1d1 f2d2 d1c1 d2d5 c1c2 d5d7 f4f5 g6f5 c2c3 d7d2
