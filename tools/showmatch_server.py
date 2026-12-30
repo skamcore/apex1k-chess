@@ -1,4 +1,4 @@
-"""Portable Local Web Showmatch Arena for Apex1K-Raw (zero external Python dependencies).
+"""Portable Local Web Showmatch Arena for Apex1K (zero external Python dependencies).
 Uses any UCI Stockfish binary purely as a FIDE legal-move referee (zero hints).
 
 Usage:
@@ -16,7 +16,7 @@ LOCK = threading.Lock()
 
 
 class ConsoleEngine:
-    """Thin I/O adapter for 4-char console chess engines (Apex1K-Raw / Micro-Max style)."""
+    """Thin I/O adapter for 4-char console chess engines (Apex1K / Micro-Max style)."""
 
     def __init__(self, path: str):
         self.path = path
@@ -209,7 +209,7 @@ class ShowmatchGame:
         if bm not in self.legal_moves:
             self.status = "illegal"
             self.winner = self.human_side
-            self.reason = f"Apex1K-Raw played illegal move: {bm}"
+            self.reason = f"Apex1K played illegal move: {bm}"
             return
         self.moves.append(bm)
         self.move_meta.append({"uci": bm, "by": "apex", "ms": dt_ms})
@@ -260,7 +260,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Apex1K-Raw (1,023 B) — Local Chess Arena</title>
+<title>Apex1K (1,023 B) — Local Chess Arena</title>
 <style>
   :root { --bg:#0f131a; --panel:#181e29; --border:#283244; --text:#e8eef8; --muted:#8b9ab5; --accent:#38bdf8; --gold:#f59e0b; --green:#22c55e; --light-sq:#ecd9b9; --dark-sq:#ae8260; }
   * { box-sizing: border-box; }
@@ -310,7 +310,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <body>
   <div class="header">
     <div>
-      <div class="title">⚔️ Apex1K-Raw v35 — Local Chess Arena</div>
+      <div class="title">⚔️ Apex1K — Local Chess Arena</div>
       <div class="subtitle">1,023 RAW bytes C chess engine (~1,680 CCRL) • FIDE Stockfish Referee</div>
     </div>
     <span class="badge">1,023 RAW BYTES • Depth 11</span>
@@ -318,7 +318,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="layout">
     <div class="board-wrap">
       <div class="player-bar">
-        <div class="player-tag"><span class="dot" id="dot-top"></span><span id="name-top">Apex1K-Raw v35</span></div>
+        <div class="player-tag"><span class="dot" id="dot-top"></span><span id="name-top">Apex1K</span></div>
         <span id="time-top" style="color:var(--muted);font-size:12px;"></span>
       </div>
       <div class="board" id="board"></div>
@@ -371,14 +371,14 @@ function render(){
   }
   let mat=0;for(const p of Object.values(pieces))mat+=VAL[p]||0;
   document.getElementById('mat-diff').textContent=mat===0?'Material: Even':(mat>0?`Material: White +${mat}`:`Material: Black +${-mat}`);
-  document.getElementById('name-top').textContent=`Apex1K-Raw v35 (${state.raw_bytes} B) — ${state.apex_side.toUpperCase()}`;
+  document.getElementById('name-top').textContent=`Apex1K (${state.raw_bytes} B) — ${state.apex_side.toUpperCase()}`;
   document.getElementById('name-bot').textContent=`Challenger — ${state.human_side.toUpperCase()}`;
   document.getElementById('dot-top').className='dot'+(state.status==='ongoing'&&state.turn===state.apex_side?' active':'');
   document.getElementById('dot-bot').className='dot'+(state.status==='ongoing'&&state.turn===state.human_side?' active':'');
   document.getElementById('time-top').textContent=state.last_apex_ms?`Last reply: ${state.last_apex_ms} ms`:'Ready';
   const b=document.getElementById('status-banner');
-  if(state.status==='ongoing'){b.className='banner';b.textContent=`${state.turn===state.human_side?'Challenger':'Apex1K-Raw'} to move (${state.turn.toUpperCase()})${state.in_check?' — CHECK!':''}`;}
-  else{b.className='banner over';b.textContent=state.winner===state.apex_side?`🏆 Apex1K-Raw WINS! (${state.reason})`:state.winner===state.human_side?`🏆 Challenger WINS! (${state.reason})`:`🤝 DRAW — ${state.reason}`;}
+  if(state.status==='ongoing'){b.className='banner';b.textContent=`${state.turn===state.human_side?'Challenger':'Apex1K'} to move (${state.turn.toUpperCase()})${state.in_check?' — CHECK!':''}`;}
+  else{b.className='banner over';b.textContent=state.winner===state.apex_side?`🏆 Apex1K WINS! (${state.reason})`:state.winner===state.human_side?`🏆 Challenger WINS! (${state.reason})`:`🤝 DRAW — ${state.reason}`;}
   document.getElementById('stat-ply').textContent=state.plies;
   document.getElementById('stat-ms').textContent=state.last_apex_ms+' ms';
   document.getElementById('stat-avg').textContent=state.avg_apex_ms+' ms';
@@ -456,7 +456,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     global GAME
-    ap = argparse.ArgumentParser(description="Local Web Arena for Apex1K-Raw")
+    ap = argparse.ArgumentParser(description="Local Web Arena for Apex1K")
     ap.add_argument("--engine", default="./apex1k", help="Path to compiled apex1k binary")
     ap.add_argument("--stockfish", default="stockfish", help="Path to Stockfish binary (FIDE referee)")
     ap.add_argument("--port", type=int, default=8765, help="HTTP port (default: 8765)")
