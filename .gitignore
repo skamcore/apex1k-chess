@@ -1,0 +1,10 @@
+*.exe
+*.obj
+*.o
+*.out
+a.out
+apex1k
+__pycache__/
+*.pyc
+.venv/
+showmatch_log.txt
