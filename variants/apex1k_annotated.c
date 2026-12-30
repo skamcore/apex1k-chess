@@ -1,5 +1,5 @@
 /*
- * Apex1K-Raw v35 — Annotated Human-Readable Edition
+ * Apex1K — Annotated Human-Readable Edition
  * Exact algorithmic equivalent of ../apex1k.c (1,023 raw bytes / 1,009 non-ws)
  *
  * Piece encoding (bit 3 = White 8, bit 4 = Black 16; low 3 bits = type):
