@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero_banner.png" alt="Apex1K-Raw — 1,023 Raw Bytes C Chess Engine (~1,680 CCRL)" width="100%">
+  <img src="assets/hero_banner.png" alt="Apex1K — 1,023 Raw Bytes C Chess Engine (~1,680 CCRL)" width="100%">
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
 
 ---
 
-**Apex1K-Raw (`v35`)** is a standalone, zero-dependency C chess engine that fits inside **1,023 raw uncompressed bytes** (**1,009 non-whitespace characters** — 248 characters smaller than *Toledo Nanochess*), yet plays at **~1,660–1,680 CCRL** (**1,774 ± 79 Elo** against Stockfish `UCI_LimitStrength`, with verified wins against **Stockfish 2100** and **0 illegal moves** across 286+ FIDE-refereed games).
+**Apex1K (`Apex1K`)** is a standalone, zero-dependency C chess engine that fits inside **1,023 raw uncompressed bytes** (**1,009 non-whitespace characters** — 248 characters smaller than *Toledo Nanochess*), yet plays at **~1,660–1,680 CCRL** (**1,774 ± 79 Elo** against Stockfish `UCI_LimitStrength`, with verified wins against **Stockfish 2100** and **0 illegal moves** across 286+ FIDE-refereed games).
 
 > Also included in [`variants/`](variants/):
 > - [`apex1k_1007b.c`](variants/apex1k_1007b.c) — bit-identical **1,007 raw bytes** (`994` non-ws), standard C with `#include<stdio.h>`, 0 warnings.
@@ -42,10 +42,10 @@ All matches were adjudicated by **Stockfish FIDE Referee** (100% legal move vali
 | 1K ZX Chess (1982) | 672 B (Z80) | ~850–900 | Historical 1 KB pioneer |
 | Kilobyte's Gambit | ~1,024 B | ~1,100 | Classic 1 KB engine |
 | Toledo Nanochess | 1,257 B non-ws | ~1,150–1,250 | Famous C chess golf benchmark |
-| **Apex1K-Raw v35 (this repo)** | **1,009 non-ws / 1,023 raw** | **~1,660–1,680** | **15.0% (90g) vs 2 KB Micro-Max 4.8** |
-| *Apex1K-Raw (golfed)* | *955 non-ws / 970 raw* | *~1,660–1,680* | *Bit-identical to `v35` (`variants/apex1k_970b.c`)* |
-| *v37 Hash-Move TT + ID (exp.)* | *1,248 non-ws / 1,262 raw* | *~1,790* | *25.0% (30g) vs Micro-Max 4.8* |
-| *v37 Full TT + ID (exp.)* | *1,488 non-ws / 1,503 raw* | *~1,833* | *30.0% (30g) vs Micro-Max 4.8* |
+| **Apex1K** | **1,009 non-ws / 1,023 raw** | **~1,660–1,680** | **15.0% (90g) vs 2 KB Micro-Max 4.8** |
+| *Apex1K (golf)* | *955 non-ws / 970 raw* | *~1,660–1,680* | *Bit-identical to `Apex1K` (`variants/apex1k_970b.c`)* |
+| *Apex1K + Hash-Move TT (exp.)* | *1,248 non-ws / 1,262 raw* | *~1,790* | *25.0% (30g) vs Micro-Max 4.8* |
+| *Apex1K + Full TT (exp.)* | *1,488 non-ws / 1,503 raw* | *~1,833* | *30.0% (30g) vs Micro-Max 4.8* |
 | Micro-Max 4.8 (2 KB class) | 1,961 non-ws | ~1,940–2,002 | 2 KB legend with full TT + ID |
 
 ### 2. Direct Head-to-Head Results (`ill = 0` Everywhere)
@@ -62,7 +62,7 @@ All matches were adjudicated by **Stockfish FIDE Referee** (100% legal move vali
 
 ## How Does 1,023 Bytes Play ~1,680 CCRL Chess?
 
-Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with material-only evaluation. **Apex1K-Raw** packs a modern selective search tree and calibrated positional evaluation into three lines of C through three key engineering breakthroughs (which lifted it from `v13d10`'s ~1,425 CCRL to `v35`'s ~1,680 CCRL — **+260 Elo inside the exact same 1 KB budget**):
+Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with material-only evaluation. **Apex1K** packs a modern selective search tree and calibrated positional evaluation into three lines of C through three key engineering breakthroughs (which lifted it from `раннего 1 КБ прототипа`'s ~1,425 CCRL to `Apex1K`'s ~1,680 CCRL — **+260 Elo inside the exact same 1 KB budget**):
 
 ### 1. Modern Selective Search at Depth 11
 - **0x88 Board & 17-Byte Direction Vector:** `char b[128]` with off-board check `(x+=h)&136` and a single shared 17-byte ASCII ray-delta table `"RQS132ACR!#04PTac"[i-48]-66`.
@@ -90,21 +90,21 @@ Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with m
 
 ### 4. Why 1,024 Bytes Is a Physical Pareto Cliff
 Can a **Transposition Table + Iterative Deepening (TT + ID)** fit under 1,024 raw bytes? We tested it rigorously:
-- **Above 1 KB:** Adding Zobrist Hash-Move TT + ID (`v37_hmove_id`, `1,262 B`) jumps to **25.0%** vs Micro-Max 4.8 (**~1,790 CCRL**), and Full TT + ID (`v37_fulltt_id`, `1,503 B`) hits **30.0%** (**~1,833 CCRL**).
-- **Inside 1 KB:** Even after compressing `v35` losslessly down to **970 raw bytes**, fitting TT + ID still needs `~1,073–1,187 B`. Cutting `v35`'s Capture-PST and 2D PST to make room drops strength by **-150 to -250 Elo** (`0W-0D-10L` vs Micro-Max 4.8). Thus `v35` sits right on the **empirical 1 KB Pareto frontier**.
+- **Above 1 KB:** Adding Zobrist Hash-Move TT + ID (`Hash-Move TT + ID`, `1,262 B`) jumps to **25.0%** vs Micro-Max 4.8 (**~1,790 CCRL**), and Full TT + ID (`Full TT + ID`, `1,503 B`) hits **30.0%** (**~1,833 CCRL**).
+- **Inside 1 KB:** Even after compressing `Apex1K` losslessly down to **970 raw bytes**, fitting TT + ID still needs `~1,073–1,187 B`. Cutting `Apex1K`'s Capture-PST and 2D PST to make room drops strength by **-150 to -250 Elo** (`0W-0D-10L` vs Micro-Max 4.8). Thus `Apex1K` sits right on the **empirical 1 KB Pareto frontier**.
 
 ---
 
 ## Live Showmatch: 1,023 Bytes vs Browser LLM Agent
 
-Before publishing, we ran an unassisted live showmatch on our local FIDE-refereed arena (`tools/showmatch_server.py`) with a **Browser LLM Agent (White)** vs **Apex1K-Raw v35 (Black, 1,023 bytes)**.
+Before publishing, we ran an unassisted live showmatch on our local FIDE-refereed arena (`tools/showmatch_server.py`) with a **Browser LLM Agent (White)** vs **Apex1K (Black, 1,023 bytes)**.
 
 - **Result at move 60 cap:** **Black +12 material** (`♖ + ♗ + ♘ + 2♙` vs bare King + `g3` pawn), forced mate in a few moves.
-- **Average Apex1K-Raw think time:** **220 ms/move** (`0–16 ms` in the endgame).
+- **Average Apex1K think time:** **220 ms/move** (`0–16 ms` in the endgame).
 - **Tactical highlight:** `52...Rd2+ 53.Ke1 Nd4! 54.Kf1 Rf2+ 55.Ke1 Nf3+ 56.Kd1 Rd2+ 57.Kc1 Rxd5+!!` (discovered check from `Be3` in **0 ms**) `58.Kc2 Rxd7` (wins White's rook cleanly).
 
 <p align="center">
-  <img src="assets/showmatch_llm.png" alt="Showmatch Final Position: Apex1K-Raw Black +12" width="100%">
+  <img src="assets/showmatch_llm.png" alt="Showmatch Final Position: Apex1K Black +12" width="100%">
 </p>
 
 Full 60-move UCI game log: [`assets/showmatch_llm.txt`](assets/showmatch_llm.txt).
@@ -125,7 +125,7 @@ cl /O2 /Oi /Ot /GL /GS- /W2 apex1k.c /Fe:apex1k.exe /link /LTCG
 
 **Console protocol (4-char UCI, Micro-Max / Toledo style):**
 - Enter a move (`e2e4` + Enter) to play for the side to move.
-- Press Enter on an empty line (`\n`) to let **Apex1K-Raw** think and reply!
+- Press Enter on an empty line (`\n`) to let **Apex1K** think and reply!
 
 ```text
 e2e4
