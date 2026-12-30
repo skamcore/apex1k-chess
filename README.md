@@ -95,20 +95,21 @@ Can a **Transposition Table + Iterative Deepening (TT + ID)** fit under 1,024 ra
 
 ---
 
-## Official Showmatch: 1,023 Bytes vs DeepSeek (`4.0 – 0.0`)
+## Official 20-Game Match: 1,023 Bytes vs DeepSeek (`20.0 – 0.0`)
 
-To see how a 1 KB C engine compares against modern frontier LLMs, we ran an official color-paired showmatch via the DeepSeek API (`thinking: disabled`, up to 3 honest retries on illegal moves, adjudicated by **Stockfish FIDE Referee**):
+To see how a 1 KB C engine compares against modern frontier LLMs, we ran an official **20-game color-paired match** (5 balanced openings × 2 colors = 10 games per model) via the DeepSeek API (`thinking: disabled`, up to 3 honest retries on illegal moves, adjudicated by **Stockfish FIDE Referee**):
 
-| Opponent (DeepSeek API) | Games | Score (Apex1K – LLM) | Highlights | Apex1K Avg Time |
+| Opponent (DeepSeek API) | Games | Score (Apex1K – LLM) | Outcomes | Apex1K Illegal Moves |
 |---|---:|---:|---|---:|
-| **`deepseek-flash`** | 2 | **`2.0 – 0.0`** | **Checkmate in 11 moves** (White: `11. Qxd8#`) & **Checkmate in 28 moves** (Black: `28...Rb1#`) | `405 ms/move` |
-| **`deepseek-v4-pro`** | 2 | **`2.0 – 0.0`** | Game 2: won Queen (`7...Nxd4`) + Rook (`8...Nxc2+ 9.Kd2 Nxa1`) before 3× illegal forfeit | `431 ms/move` |
+| **`deepseek-flash`** | 10 | **`10.0 – 0.0`** | **7 Checkmates** (fastest: **11 moves**, `11. Qxd8#`; plus 17-, 20-, 21-, 23-, 24-, 28-move mates) + 3× illegal forfeits | **0** |
+| **`deepseek-v4-pro`** | 10 | **`10.0 – 0.0`** | **10 wins** (all 10 ended in 3× illegal move forfeits under tactical pressure, e.g. Game 2 after losing Queen + Rook) | **0** |
+| **Total** | **20** | **`20.0 – 0.0`** | **100% score for Apex1K (1,023 bytes)** | **0** |
 
 <p align="center">
-  <img src="assets/showmatch_deepseek.png" alt="Official Showmatch: Apex1K (1,023 B) 4.0 - 0.0 DeepSeek" width="100%">
+  <img src="assets/showmatch_deepseek.png" alt="Official 20-Game Match: Apex1K (1,023 B) 20.0 - 0.0 DeepSeek" width="100%">
 </p>
 
-Full verified move logs & FENs for all 4 games: [`assets/showmatch_deepseek.json`](assets/showmatch_deepseek.json).
+Full verified move logs & FENs for all 20 games: [`assets/showmatch_deepseek.json`](assets/showmatch_deepseek.json).
 
 ---
 
