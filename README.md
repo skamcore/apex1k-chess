@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Size-1%2C023_raw_bytes_(970_B_golf)-0ea5e9?style=for-the-badge" alt="1,023 raw bytes">
+  <img src="https://img.shields.io/badge/Size-1%2C023_raw_bytes-0ea5e9?style=for-the-badge" alt="1,023 raw bytes">
   <img src="https://img.shields.io/badge/Strength-~1%2C660--1%2C680_CCRL-22c55e?style=for-the-badge" alt="1660-1680 CCRL">
   <img src="https://img.shields.io/badge/vs_Frontier_LLMs-46.5_--_3.5_(93%25)-f59e0b?style=for-the-badge" alt="46.5 - 3.5 vs LLMs">
   <img src="https://img.shields.io/badge/Illegal_Moves-0_/_396_games-8b5cf6?style=for-the-badge" alt="0 illegal moves">
@@ -18,10 +18,7 @@
 
 **Apex1K** is a standalone, zero-dependency C chess engine that fits inside **1,023 raw uncompressed bytes** (**1,009 non-whitespace characters** — 248 characters smaller than *Toledo Nanochess*), yet plays at **~1,660–1,680 CCRL** (**1,774 ± 79 Elo** against Stockfish `UCI_LimitStrength`, with verified wins against **Stockfish 2100**, decisive head-to-head victories over **Toledo Picochess**, **Toledo Nanochess**, and **Micro-Max 1.6**, and **0 illegal moves** across 396 FIDE-refereed games).
 
-> Also included in [`variants/`](variants/):
-> - [`apex1k_1007b.c`](variants/apex1k_1007b.c) — bit-identical **1,007 raw bytes** (`994` non-ws), standard C with `#include<stdio.h>`, 0 warnings.
-> - [`apex1k_970b.c`](variants/apex1k_970b.c) — bit-identical **970 raw bytes** (`955` non-ws), extreme `getchar()` golf (**302 bytes smaller than Toledo Nanochess**).
-> - [`apex1k_annotated.c`](variants/apex1k_annotated.c) — human-readable, line-by-line commented edition.
+> Want to read the code without squinting? See [`variants/apex1k_annotated.c`](variants/apex1k_annotated.c) — a clean, line-by-line commented edition of **Apex1K**.
 
 ---
 
@@ -48,12 +45,10 @@ All matches were adjudicated by **Stockfish FIDE Referee** (100% legal move vali
 | Engine | Size (non-ws / raw) | Estimated CCRL | Notes |
 |---|---:|---:|---|
 | 1K ZX Chess (1982) | 672 B (Z80) | ~850–900 | Historical 1 KB pioneer |
-| Kilobyte's Gambit | ~1,024 B | ~1,100 | Classic 1 KB engine |
-| Toledo Nanochess | 1,257 B non-ws | ~1,150–1,250 | Famous C chess golf benchmark |
-| **Apex1K** | **1,009 non-ws / 1,023 raw** | **~1,660–1,680** | **15.0% (90g) vs 2 KB Micro-Max 4.8** |
-| *Apex1K (golf)* | *955 non-ws / 970 raw* | *~1,660–1,680* | *Bit-identical to `Apex1K` (`variants/apex1k_970b.c`)* |
-| *Apex1K + Hash-Move TT (exp.)* | *1,248 non-ws / 1,262 raw* | *~1,790* | *25.0% (30g) vs Micro-Max 4.8* |
-| *Apex1K + Full TT (exp.)* | *1,488 non-ws / 1,503 raw* | *~1,833* | *30.0% (30g) vs Micro-Max 4.8* |
+| Toledo Picochess (2007) | 944 non-ws / 1,009 raw | ~1,255 | Classic sub-1 KB C benchmark (`33W-7D-0L` for Apex1K) |
+| **Apex1K (2026)** | **1,009 non-ws / 1,023 raw** | **~1,660–1,680** | **15.0% (90g) vs 2 KB Micro-Max 4.8; 1,774 ± 79 vs SF** |
+| Toledo Nanochess (2009) | 1,257 non-ws / 1,326 raw | ~1,555 | Famous C chess golf legend (`15W-22D-3L` for Apex1K) |
+| Micro-Max 1.6 | ~1,433 non-ws | ~1,545 | Classic uMax without TT (`16W-21D-3L` for Apex1K) |
 | Micro-Max 4.8 (2 KB class) | 1,961 non-ws | ~1,940–2,002 | 2 KB legend with full TT + ID |
 
 ### 2. Direct Head-to-Head Results (`ill = 0` Across All 396 Official Games)
@@ -99,15 +94,12 @@ Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with m
 |---|---|---|
 | `x%56<8` | Pawn promotion rank (rank 1 or 8) | All 64 valid `0x88` squares |
 | `q/32%3` | Pawn NOT on starting rank (2 or 7) | All pawn ranks 2..7 |
-| `x/16+t*3-8` | Pawn double-push eligibility (in `970 B` golf) | Both white (`t=1`) & black (`t=2`) |
-| `!(u&3\|X+f&17)` | Castling move detector (`King` + 2-sq horizontal) | All 420+ legal king moves |
+| `!(X+f&17)` | Castling move detector (`King` + 2-sq horizontal) | All 420+ legal king moves |
 | `X*7-f*3>>2` | Castling rook's original corner square | All 4 castling moves |
 | `x-q+8>>4` | Exact signed rank delta `x/16 - q/16` | All 4,096 pairs `(x, q)` |
 
 ### 4. Why 1,024 Bytes Is a Physical Pareto Cliff
-Can a **Transposition Table + Iterative Deepening (TT + ID)** fit under 1,024 raw bytes? We tested it rigorously:
-- **Above 1 KB:** Adding Zobrist Hash-Move TT + ID (`Hash-Move TT + ID`, `1,262 B`) jumps to **25.0%** vs Micro-Max 4.8 (**~1,790 CCRL**), and Full TT + ID (`Full TT + ID`, `1,503 B`) hits **30.0%** (**~1,833 CCRL**).
-- **Inside 1 KB:** Even after compressing `Apex1K` losslessly down to **970 raw bytes**, fitting TT + ID still needs `~1,073–1,187 B`. Cutting `Apex1K`'s Capture-PST and 2D PST to make room drops strength by **-150 to -250 Elo** (`0W-0D-10L` vs Micro-Max 4.8). Thus `Apex1K` sits right on the **empirical 1 KB Pareto frontier**.
+Why doesn't **Apex1K** include a Transposition Table + Iterative Deepening (TT + ID) like 2 KB *Micro-Max 4.8*? Because inside a strict 1,024-byte budget, squeezing in Zobrist hashing, TT storage, and an ID loop forces stripping the Capture-PST fix and 2D positional geometry — which costs **more Elo (-150 to -250)** than TT + ID recovers without them. **Apex1K** sits right on the empirical **1 KB Pareto frontier**.
 
 ---
 
