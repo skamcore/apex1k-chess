@@ -3,12 +3,20 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Size-1%2C023_raw_bytes_(970_B_golf)-0ea5e9?style=for-the-badge" alt="1,023 raw bytes">
+  <img src="https://img.shields.io/badge/Strength-~1%2C660--1%2C680_CCRL-22c55e?style=for-the-badge" alt="1660-1680 CCRL">
+  <img src="https://img.shields.io/badge/vs_Frontier_LLMs-46.5_--_3.5_(93%25)-f59e0b?style=for-the-badge" alt="46.5 - 3.5 vs LLMs">
+  <img src="https://img.shields.io/badge/Illegal_Moves-0_/_396_games-8b5cf6?style=for-the-badge" alt="0 illegal moves">
+  <img src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge" alt="MIT License">
+</p>
+
+<p align="center">
   <b>🇬🇧 English</b> &nbsp;|&nbsp; <a href="README.ru.md"><b>🇷🇺 Русский</b></a>
 </p>
 
 ---
 
-**Apex1K (`Apex1K`)** is a standalone, zero-dependency C chess engine that fits inside **1,023 raw uncompressed bytes** (**1,009 non-whitespace characters** — 248 characters smaller than *Toledo Nanochess*), yet plays at **~1,660–1,680 CCRL** (**1,774 ± 79 Elo** against Stockfish `UCI_LimitStrength`, with verified wins against **Stockfish 2100** and **0 illegal moves** across 286+ FIDE-refereed games).
+**Apex1K** is a standalone, zero-dependency C chess engine that fits inside **1,023 raw uncompressed bytes** (**1,009 non-whitespace characters** — 248 characters smaller than *Toledo Nanochess*), yet plays at **~1,660–1,680 CCRL** (**1,774 ± 79 Elo** against Stockfish `UCI_LimitStrength`, with verified wins against **Stockfish 2100**, decisive head-to-head victories over **Toledo Picochess**, **Toledo Nanochess**, and **Micro-Max 1.6**, and **0 illegal moves** across 396 FIDE-refereed games).
 
 > Also included in [`variants/`](variants/):
 > - [`apex1k_1007b.c`](variants/apex1k_1007b.c) — bit-identical **1,007 raw bytes** (`994` non-ws), standard C with `#include<stdio.h>`, 0 warnings.
@@ -48,21 +56,29 @@ All matches were adjudicated by **Stockfish FIDE Referee** (100% legal move vali
 | *Apex1K + Full TT (exp.)* | *1,488 non-ws / 1,503 raw* | *~1,833* | *30.0% (30g) vs Micro-Max 4.8* |
 | Micro-Max 4.8 (2 KB class) | 1,961 non-ws | ~1,940–2,002 | 2 KB legend with full TT + ID |
 
-### 2. Direct Head-to-Head Results (`ill = 0` Everywhere)
+### 2. Direct Head-to-Head Results (`ill = 0` Across All 396 Official Games)
 
-| Opponent | Games | Score (W-D-L) | Win % | Elo / Perf | Illegal Moves |
-|---|---:|---:|---:|---:|---:|
-| **Micro-Max 4.8** (`umax4_8w`, 2 KB, `--cs-b 360`) | 90 | `0W - 27D - 63L` | **15.0%** | `-301 ± 68` → **~1,660–1,680 CCRL** | **0** |
-| **Stockfish `UCI_LimitStrength`** (`1700 / 1900 / 2100` @ 450 ms) | 96 | `28W - 12D - 56L` | **35.4%** | **1,774 ± 79 Elo** | **0** |
-| — *vs Stockfish 1700* | 32 | `14W - 6D - 12L` | **53.1%** | ~1,722 | **0** |
-| — *vs Stockfish 1900* | 32 | `9W - 4D - 19L` | **34.4%** | ~1,788 | **0** |
-| — *vs Stockfish 2100* | 32 | `5W - 2D - 25L` | **18.8%** | ~1,856 | **0** |
+<p align="center">
+  <img src="assets/rivals_chart.png" alt="Apex1K (1,023 B) vs Classic Tiny Chess Engines" width="100%">
+</p>
+
+| Opponent | Size / Language | Games | Score (`W-D-L`) | Win % | Δ Elo (95% Trinomial CI) | Avg ms/mv (`Apex1K` / Opp.) | Illegal |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Toledo Picochess** *(2007)* | `1,009 B` (`944` non-ws, C) | 40 | `33W - 7D - 0L` | **91.2%** | **+407 ± 153** | 568 / 98 ms | `0 / 2` |
+| **Toledo Nanochess** *(2009)* | `1,326 B` (`1,257` non-ws, C) | 40 | `15W - 22D - 3L` | **65.0%** | **+108 ± 72** | 818 / 844 ms | `0 / 0` |
+| **Micro-Max 1.6** *(H.G. Muller)* | `~1,433` non-ws (C, no TT) | 40 | `16W - 21D - 3L` | **66.2%** | **+117 ± 75** | 753 / 424 ms | `0 / 0` |
+| **Sunfish 2026** *(Thomas Ahle)* | `~22 KB` (Python, 6×64 PST + TT) | 40 | `8W - 22D - 10L` | **47.5%** | **−17 ± 73** *(even)* | 673 / 616 ms | `0 / 0` |
+| **Micro-Max 4.8** *(H.G. Muller)* | `~2,000 B` (C, full TT + ID) | 90 | `0W - 27D - 63L` | **15.0%** | **−301 ± 68** *(→ ~1,660 CCRL)* | ~500 / 360 cs | `0 / 0` |
+| **Stockfish `UCI_LimitStrength`** | `1700 / 1900 / 2100` @ 450 ms | 96 | `28W - 12D - 56L` | **35.4%** | **1,774 ± 79 Elo** | ~450 ms | `0 / 0` |
+| — *vs Stockfish 1700 / 1900 / 2100* | 32 games per level | 96 | `53.1%` / `34.4%` / `18.8%` | — | **5W-2D-25L vs SF 2100** | ~450 ms | `0 / 0` |
+
+Full verified JSON logs for the 160 head-to-head rival engine games: [`assets/benchmarks_rivals.json`](assets/benchmarks_rivals.json).
 
 ---
 
 ## How Does 1,023 Bytes Play ~1,680 CCRL Chess?
 
-Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with material-only evaluation. **Apex1K** packs a modern selective search tree and calibrated positional evaluation into three lines of C through three key engineering breakthroughs (which lifted it from `раннего 1 КБ прототипа`'s ~1,425 CCRL to `Apex1K`'s ~1,680 CCRL — **+260 Elo inside the exact same 1 KB budget**):
+Most sub-1 KB chess engines only fit a barebones 3–5 ply minimax search with material-only evaluation. **Apex1K** packs a modern selective search tree and calibrated positional evaluation into three lines of C through three key engineering breakthroughs (lifting it from our early 1 KB prototype at ~1,425 CCRL to **~1,680 CCRL** — **+260 Elo inside the exact same 1 KB budget**):
 
 ### 1. Modern Selective Search at Depth 11
 - **0x88 Board & 17-Byte Direction Vector:** `char b[128]` with off-board check `(x+=h)&136` and a single shared 17-byte ASCII ray-delta table `"RQS132ACR!#04PTac"[i-48]-66`.
@@ -95,21 +111,24 @@ Can a **Transposition Table + Iterative Deepening (TT + ID)** fit under 1,024 ra
 
 ---
 
-## Official 20-Game Match: 1,023 Bytes vs DeepSeek (`20.0 – 0.0`)
+## Official 50-Game Multi-Lab Match: 1,023 Bytes C vs Frontier LLMs (`46.5 – 3.5`)
 
-To see how a 1 KB C engine compares against modern frontier LLMs, we ran an official **20-game color-paired match** (5 balanced openings × 2 colors = 10 games per model) via the DeepSeek API (`thinking: disabled`, up to 3 honest retries on illegal moves, adjudicated by **Stockfish FIDE Referee**):
-
-| Opponent (DeepSeek API) | Games | Score (Apex1K – LLM) | Outcomes | Apex1K Illegal Moves |
-|---|---:|---:|---|---:|
-| **`deepseek-flash`** | 10 | **`10.0 – 0.0`** | **7 Checkmates** (fastest: **11 moves**, `11. Qxd8#`; plus 17-, 20-, 21-, 23-, 24-, 28-move mates) + 3× illegal forfeits | **0** |
-| **`deepseek-v4-pro`** | 10 | **`10.0 – 0.0`** | **10 wins** (all 10 ended in 3× illegal move forfeits under tactical pressure, e.g. Game 2 after losing Queen + Rook) | **0** |
-| **Total** | **20** | **`20.0 – 0.0`** | **100% score for Apex1K (1,023 bytes)** | **0** |
+To see how a 1 KB C engine compares against modern frontier LLMs across **4 major AI labs** (Google, DeepSeek, Anthropic, OpenAI), we ran an official **50-game color-paired match** (5 balanced openings × 2 colors = 10 games per model, up to 3 honest retries on illegal moves, adjudicated by **Stockfish FIDE Referee**):
 
 <p align="center">
-  <img src="assets/showmatch_deepseek.png" alt="Official 20-Game Match: Apex1K (1,023 B) 20.0 - 0.0 DeepSeek" width="100%">
+  <img src="assets/showmatch_llm_arena.png" alt="Official 50-Game Match: Apex1K (1,023 B) 46.5 - 3.5 Frontier LLMs" width="100%">
 </p>
 
-Full verified move logs & FENs for all 20 games: [`assets/showmatch_deepseek.json`](assets/showmatch_deepseek.json).
+| Opponent (Lab) | Mode | Games | Score (`Apex1K – LLM`) | Outcomes (Apex Mates / Draws / LLM Mates / Forfeits) | Avg LLM Time | LLM Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| **`gemini-4-hydrogen`** (Google) | Native Deep Reasoning | 10 | **`6.5 – 3.5`** | **5** / **3** / 2 / **0** *(27-move mate `27. Rf8#` in G9)* | 24.9 s | **1,440,089** |
+| **`deepseek-flash`** (DeepSeek) | Non-think (`disabled`) | 10 | **`10.0 – 0.0`** | **7** / 0 / 0 / 3 *(fastest: 11 moves, `11. Qxd8#`)* | ~1.5 s | — |
+| **`deepseek-v4-pro`** (DeepSeek) | Non-think (`disabled`) | 10 | **`10.0 – 0.0`** | 0 / 0 / 0 / 10 *(forfeits under tactical pressure)* | ~1.8 s | — |
+| **`claude-sonnet-5-6`** (Anthropic) | Reasoning (`4,096 tok/mv`) | 10 | **`10.0 – 0.0`** | 0 / 0 / 0 / 10 *(overthink / illegal under tactics)* | 22.8 s | 237,969 |
+| **`gpt-6.3-astra`** (OpenAI) | Reasoning (`4,096 tok/mv`) | 10 | **`10.0 – 0.0`** | 0 / 0 / 0 / 10 *(overthink / illegal under tactics)* | 23.5 s | 162,941 |
+| **Total (4 AI Labs)** | **Stockfish FIDE Referee** | **50** | **`46.5 – 3.5` (93.0%)** | **12 checkmates / 3 draws / 2 losses / 33 forfeits** | — | **>1.84M+ tok** |
+
+Full verified move logs & FENs for all 50 games: [`assets/showmatch_all_llms.json`](assets/showmatch_all_llms.json).
 
 ---
 
